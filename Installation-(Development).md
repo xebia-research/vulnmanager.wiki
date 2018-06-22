@@ -7,6 +7,8 @@ The main dependencies are:
  
 After installation of the main dependencies is finished, you can install the project dependencies:
 * __Angular/CLI__ Install with: `npm install -g @angular/cli`
+
 __In project folder:__
+
 * __Angular/JWT__ Install with: `npm install --save @auth0/angular-jwt`
 * __RxJS__ Install with: `npm install --save rxjs@6 rxjs-compat@6`
