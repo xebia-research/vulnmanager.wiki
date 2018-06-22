@@ -9,7 +9,7 @@ Below, you will find an example of a configuration we used to run Vulnmanager on
 Front-end reverse-proxy config:
 ```
 <VirtualHost *:80>
-        __ServerName vulnmanager.domain.com__
+        ServerName vulnmanager.domain.com
         ProxyRequests Off
         ProxyPreserveHost Off
         <Proxy *>
@@ -18,12 +18,34 @@ Front-end reverse-proxy config:
         </Proxy>
 
         <Location />
-                __ProxyPass        http://<IP-ADRESS>:4242/ connectiontimeout=5 timeout=300__
-                __ProxyPassReverse http://<IP-ADRESS>:4242/__
+                ProxyPass        http://<IP-ADRESS>:4242/ connectiontimeout=5 timeout=300
+                ProxyPassReverse http://<IP-ADRESS>:4242/
         </Location>
 RewriteEngine on
-__RewriteCond %{SERVER_NAME} =vulnmanager.domain.com__
+RewriteCond %{SERVER_NAME} =vulnmanager.domain.com
 RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
-
 ```
+Back-end reverse proxy config:
+```
+<VirtualHost *:80>
+        ServerName vulnapi.vulnmanager.domain.com
+        ProxyRequests Off
+        ProxyPreserveHost Off
+        <Proxy *>
+                Order deny,allow
+                Allow from all
+        </Proxy>
+
+        <Location />
+                ProxyPass        http://<IP-ADRESS>:4343/ connectiontimeout=5 timeout=300
+                ProxyPassReverse http://<IP-ADRESS>:4343/
+        </Location>
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =vulnapi.vulnmanager.domain.com
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+```
+
+As you might see, this is quite simple and only requires 4 lines per config to be changed.
+What we essentially do is map a front-end subdomain (vulnmanager.domain.com) to an internal IP address. We do the same for the back-end, by mapping a subdomain of the aforementioned domain to the same IP-address but a different port 
