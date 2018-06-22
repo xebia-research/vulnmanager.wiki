@@ -1,4 +1,4 @@
-Production installation is a breeze as everything is run with Docker.
+Production installation is easy, as everything is run with Docker.
 
 The installation steps are as follows:
 
