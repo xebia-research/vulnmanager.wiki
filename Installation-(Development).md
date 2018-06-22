@@ -1,4 +1,8 @@
+## Installation
+
 Installation for development is more complex than for production (docker). With the following dependencies, you can build and test more quickly. 
+
+### Dependencies
 
 The main dependencies are:
 * __Maven__ Install with: `apt install maven` for linux systems
