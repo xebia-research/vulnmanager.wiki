@@ -7,7 +7,7 @@ Installation for development is more complex than for production (docker). With 
 The main dependencies are:
 * __Maven__ Install with: `apt install maven` for linux systems
 * __NPM/NodeJS__ Current installation for linux systems: [Here](https://nodejs.org/en/download/package-manager/)
-* __Java 8__ (A.k.a version 52)
+* __Java 8__ (A.k.a. version 52)
  
 After installation of the main dependencies, you can install the project specific dependencies:
 * __Angular/CLI__ Install with: `npm install -g @angular/cli`
